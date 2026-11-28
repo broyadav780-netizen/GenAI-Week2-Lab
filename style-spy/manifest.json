@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Swatchling","version":"1.0","description":"Grab a page's colours and fonts as a kit.","permissions":["activeTab","scripting","storage","clipboardWrite"],"action":{"default_popup":"popup.html"},"icons":{"128":"icon.png"}}

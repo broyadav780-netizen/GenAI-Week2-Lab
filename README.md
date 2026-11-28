@@ -1,6 +1,6 @@
 # GenAI Week 2 Lab
 
-Eight small projects from a GenAI internship practice set. This repository gathers the project source files, an accessible hub, offline assets, and clear setup notes. Acceptance work and manual device checks are recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Eight small projects from a GenAI internship practice set. The repository keeps the original, dependency-light prototypes and adds a project hub, clear run instructions, deployment, and honest notes about unfinished requirements.
 
 **Project hub:** https://broyadav780-netizen.github.io/GenAI-Week2-Lab/  
 **Repository:** https://github.com/broyadav780-netizen/GenAI-Week2-Lab
@@ -11,31 +11,35 @@ Eight small projects from a GenAI internship practice set. This repository gathe
 |---|---|---|
 | [Pagewright](resume-builder/) | Offline resume maker | Open `resume-builder/index.html` |
 | [Inkwell](scribbly-notes/) | Notebook-style revision notes | Open `scribbly-notes/index.html` |
-| [Galla](bill-book/) | Shop billing PWA prototype | Serve on localhost/HTTPS; open `bill-book/` |
-| [Jugaad Dash](auto-rally/) | Canvas auto-rickshaw racer | Serve on localhost/HTTPS; open `auto-rally/` |
-| [OfferTrail](job-clipper/) | Chrome job-saving extension | Load `job-clipper/` unpacked in Chrome |
-| [Swatchling](style-spy/) | Chrome style-inspector extension | Load `style-spy/` unpacked in Chrome |
-| [Cross-Q](skills/cross-q/) | Oral-exam examiner skill | See the skill's README |
-| [Chai & Co. Glow-Up](same-page-new-design/) | Before/after café design exercise | Open both pages |
+| [Galla](bill-book/) | Shop billing PWA prototype | Serve this folder on localhost or HTTPS, then open `bill-book/` |
+| [Jugaad Dash](auto-rally/) | Canvas auto-rickshaw racing game | Serve this folder on localhost or HTTPS, then open `auto-rally/` |
+| [OfferTrail](job-clipper/) | Chrome job-saving extension prototype | Load `job-clipper/` unpacked in Chrome |
+| [Swatchling](style-spy/) | Chrome page-style inspector prototype | Load `style-spy/` unpacked in Chrome |
+| [Cross-Q](skills/cross-q/) | Oral-exam examiner skill | Copy the skill folder into your agent's skills directory |
+| [Chai & Co. Glow-Up](same-page-new-design/) | Before/after café design exercise | Open `before.html` and `after.html` |
 
 ## Run locally
 
-Most projects are plain HTML/CSS/JavaScript without a build step. Start a local server for PWAs and other secure-context features:
+Most projects are plain HTML/CSS/JavaScript and do not need a build step. For the PWAs and any browser feature that requires a secure context, serve from localhost:
 
 ```powershell
 python -m http.server 8000
 ```
 
-Visit `http://localhost:8000/`. Chrome extensions must be installed from `chrome://extensions` with Developer mode; they are source folders, not part of the hosted app. Cross-Q is portable Markdown, not a web app.
+Then open `http://localhost:8000/` and choose a project. Chrome extensions must be loaded from `chrome://extensions` with Developer mode enabled; they are source folders, not part of the hosted site. The skill is portable Markdown and is not executable as a web app.
 
 ## GitHub Pages
 
-The Actions workflow publishes the repository root from `main`. It hosts the hub and static pages. GitHub Pages provides HTTPS for PWA installs; Chrome extensions still need local installation.
+Pages publishes the repository root from `main` with the workflow in `.github/workflows/pages.yml`. It hosts the project hub and static web prototypes. Installable PWAs need HTTPS or localhost, which GitHub Pages provides. Chrome extensions still require local installation in Chrome.
 
-## Scope and safety
+## Current scope and known gaps
 
-These started as first drafts. Features implemented in code are not necessarily verified against every assignment's acceptance criteria. Inkwell now bundles its three fonts; remaining checks and limitations are in [PROJECT_STATUS.md](PROJECT_STATUS.md). Galla is a learning prototype and must not be used as production billing software. Use sample shop data, never real customer or payment data. Keep resumes, job applications, UPI IDs, and personal details out of commits.
+These are starter prototypes from the supplied archive, not claims that every assignment acceptance criterion has passed. In particular, Inkwell's requested local handwriting fonts are not included; extension behavior and permissions need hands-on checks on multiple sites; the skill's three comparison trials are not recorded; and PWA install/offline behavior needs device verification. See each project folder and [PROJECT_STATUS.md](PROJECT_STATUS.md) for specifics. Use sample shop details and test values; do not use this prototype as production billing software.
 
-## Contributing and third-party code
+## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The bundled QRCode generator is attributed under MIT in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); Inkwell font licenses are included beside the font files.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Keep projects dependency-light, explain limitations, and never commit personal resume, job, shop, or payment data.
+
+## Third-party code
+
+`bill-book/qr.js` contains the QRCode generator bundled from `qrcode-terminal`'s vendored QRCode, attributed to Kazuhiko Arase and distributed under the MIT License. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

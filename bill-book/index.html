@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=manifest href=manifest.json><meta name=theme-color content="#c2185b"><title>Bill Book</title>
+<style>body{font:15px system-ui;margin:0;background:#f4f4f7}main{max-width:480px;margin:auto;padding:10px}
+section{background:#fff;border-radius:10px;padding:10px;margin:10px 0}input,button{padding:8px;margin:2px;font:inherit}
+button{background:#c2185b;color:#fff;border:0;border-radius:6px}h3{margin:0 0 6px}#total{font-size:26px;font-weight:700}.row{display:flex;justify-content:space-between}
+</style></head><body><main>
+<section><h3>Shop profile</h3><input id=sn placeholder="Shop name" onchange=prof()><input id=upi placeholder="Your UPI ID (name@bank)" onchange=prof()></section>
+<section><h3>Item list</h3><input id=in placeholder=Item><input id=ip type=number placeholder=Price style=width:80px><button onclick=addItem()>Add item</button><div id=itemList></div></section>
+<section><h3>New bill</h3><div id=items></div><div id=lines></div>
+Discount % <input id=disc type=number value=0 style=width:60px oninput=draw()> Tax % <input id=tax type=number value=0 style=width:60px oninput=draw()>
+<div id=total></div><button onclick=gen()>Make bill + QR</button></section>
+<section id=bill hidden><h3 id=bt></h3><div id=bl></div><canvas id=qr></canvas><br><button onclick=share()>Share as image (WhatsApp)</button></section>
+<section><h3>History</h3><div id=hist></div></section></main>
+<script src=qr.js></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=JSON.parse(localStorage.bb||'{"shop":{"name":"My Shop","upi":""},"items":[],"bills":[]}'),cur=[],B;
+const save=()=>localStorage.bb=JSON.stringify(S),r2=x=>Math.round(x*100)/100;
+const calc=()=>r2(cur.reduce((a,l)=>a+l.p*l.q,0)*(1-(+$('disc').value||0)/100)*(1+(+$('tax').value||0)/100));
+const prof=()=>{S.shop={name:$('sn').value,upi:$('upi').value.trim()};save()};
+function addItem(){const n=$('in').value.trim(),p=+$('ip').value;if(!n||!(p>=0))return;S.items.push({n,p});save();$('in').value=$('ip').value='';draw()}
+const add=i=>{const it=S.items[i],l=cur.find(x=>x.n==it.n);l?l.q++:cur.push({n:it.n,p:it.p,q:1});draw()};
+const q=(i,d)=>{cur[i].q+=d;if(cur[i].q<1)cur.splice(i,1);draw()};
+function draw(){$('sn').value=S.shop.name;$('upi').value=S.shop.upi;
+$('itemList').innerHTML=S.items.map(i=>`<div>${esc(i.n)} ₹${i.p}</div>`).join('');
+$('items').innerHTML=S.items.map((it,i)=>`<button onclick=add(${i})>${esc(it.n)} ₹${it.p}</button>`).join('')||'Add items above first';
+$('lines').innerHTML=cur.map((l,i)=>`<div class=row><span>${esc(l.n)} ₹${l.p}</span><span><button onclick=q(${i},-1)>−</button> ${l.q} <button onclick=q(${i},1)>+</button></span></div>`).join('');
+$('total').textContent='Total ₹'+calc();
+const td=new Date().toDateString(),tb=S.bills.filter(b=>b.date==td);
+$('hist').innerHTML=`<b>Today's sales: ₹${r2(tb.reduce((a,b)=>a+b.total,0))}</b>`+S.bills.slice().reverse().map(b=>`<div class=row><span>#${b.no} · ${b.date}</span><span>₹${b.total} <button onclick=show(${b.no})>View</button></span></div>`).join('')}
+function gen(){if(!cur.length)return;const no=S.bills.length?S.bills[S.bills.length-1].no+1:101;
+S.bills.push({no,date:new Date().toDateString(),lines:cur,disc:+$('disc').value||0,tax:+$('tax').value||0,total:calc()});save();cur=[];draw();show(no)}
+const upiLink=b=>`upi://pay?pa=${encodeURIComponent(S.shop.upi)}&pn=${encodeURIComponent(S.shop.name)}&am=${b.total.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Bill '+b.no)}`;
+function drawQR(ctx,text,x,y,size){const c=new QRCode(-1,0);c.addData(text);c.make();const n=c.getModuleCount(),m=size/n;ctx.fillStyle='#fff';ctx.fillRect(x-4,y-4,size+8,size+8);ctx.fillStyle='#000';
+for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(c.isDark(r,k))ctx.fillRect(x+k*m,y+r*m,Math.ceil(m),Math.ceil(m))}
+function show(no){B=S.bills.find(b=>b.no==no);$('bill').hidden=false;$('bt').textContent=S.shop.name+' #'+B.no;
+$('bl').innerHTML=B.lines.map(l=>`<div class=row><span>${esc(l.n)} × ${l.q}</span><span>₹${r2(l.p*l.q)}</span></div>`).join('')+`<div>Discount ${B.disc}% · Tax ${B.tax}%</div><div class=row><b>Total</b><b>₹${B.total}</b></div>`;
+const cv=$('qr');cv.width=cv.height=220;cv.getContext('2d').clearRect(0,0,220,220);
+if(S.shop.upi)drawQR(cv.getContext('2d'),upiLink(B),10,10,200);else $('bl').innerHTML+='<p>Add your UPI ID in Shop profile to get a QR.</p>'}
+function share(){const L=B.lines,h=200+L.length*28+240,cv=document.createElement('canvas');cv.width=360;cv.height=h;const g=cv.getContext('2d');
+g.fillStyle='#fff';g.fillRect(0,0,360,h);g.fillStyle='#000';g.font='bold 20px sans-serif';g.fillText(S.shop.name+' #'+B.no,16,34);g.font='14px sans-serif';g.fillText(B.date,16,56);
+let y=90;L.forEach(l=>{g.fillText(l.n+' × '+l.q,16,y);g.textAlign='right';g.fillText('₹'+r2(l.p*l.q),344,y);g.textAlign='left';y+=28});
+g.fillText(`Discount ${B.disc}% · Tax ${B.tax}%`,16,y+4);g.font='bold 20px sans-serif';g.fillText('Total ₹'+B.total,16,y+36);
+if(S.shop.upi)drawQR(g,upiLink(B),80,y+60,200);
+cv.toBlob(async b=>{const f=new File([b],'bill-'+B.no+'.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f],title:'Bill #'+B.no});return}catch(e){}
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})}
+draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
