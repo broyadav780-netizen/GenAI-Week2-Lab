@@ -15,7 +15,7 @@ Campus Survey — analysed 120 sample responses.</textarea><label for="experienc
 Organised a weekly workshop series.</textarea>
 <label for="tpl">Template</label><select id="tpl"><option value="1">01 · Editorial blue</option><option value="2">02 · Two-column classic</option><option value="3">03 · Banner modern</option></select>
 <label>Section order · drag to arrange</label><ul class="order" id="order"></ul><button id="print">Print / Save as PDF</button><button id="save">Save data as JSON</button><label class="light" for="load">Load JSON data</label><input id="load" type="file" accept="application/json,.json"><p class="status" id="status" aria-live="polite"></p></aside>
-<main class="preview"><div class="stage" id="stage"><article class="page" id="page"></article></div></main></div>
+<main class="preview" id="preview"><div class="stage" id="stage"><article class="page" id="page"></article></div></main></div>
 <script>
 const $=id=>document.getElementById(id),FIELDS=['name','email','phone','summary','skills','education','projects','experience'];let order=['summary','experience','projects','skills','education'],drag=null;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
