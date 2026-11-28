@@ -34,7 +34,7 @@ Pages publishes the repository root from `main` with the workflow in `.github/wo
 
 ## Current scope and known gaps
 
-These are starter prototypes from the supplied archive, not claims that every assignment acceptance criterion has passed. In particular, Inkwell's requested local handwriting fonts are not included; extension behavior and permissions need hands-on checks on multiple sites; the skill's three comparison trials are not recorded; and PWA install/offline behavior needs device verification. See each project folder and [PROJECT_STATUS.md](PROJECT_STATUS.md) for specifics. Use sample shop details and test values; do not use this prototype as production billing software.
+These are starter prototypes from the supplied archive, not claims that every assignment acceptance criterion has passed. Inkwell now includes three local handwriting fonts and its 60-line sample produced a three-page preview; PDF/PNG printing still needs visual review. Pagewright's A4 editor and JSON round trip are being checked. Extension behavior and permissions still need hands-on checks across multiple sites; the skill's three comparison trials are not recorded; and PWA install/offline behavior needs device verification. See each project folder and [PROJECT_STATUS.md](PROJECT_STATUS.md) for specifics. Use sample shop details and test values; do not use this prototype as production billing software.
 
 ## Contributing
 
