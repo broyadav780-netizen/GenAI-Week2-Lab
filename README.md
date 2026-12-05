@@ -9,14 +9,14 @@ Eight small projects from a GenAI internship practice set, organized as a separa
 
 | Project | Brief | How to open |
 |---|---|---|
-| [Pagewright](resume-builder/) | Offline resume maker | Open resume-builder/index.html |
-| [Inkwell](scribbly-notes/) | Notebook-style revision notes | Open scribbly-notes/index.html |
-| [Galla](bill-book/) | Shop billing PWA prototype | Serve this folder on localhost or HTTPS, then open bill-book/ |
-| [Jugaad Dash](auto-rally/) | Canvas auto-rickshaw racing game | Serve this folder on localhost or HTTPS, then open auto-rally/ |
-| [OfferTrail](job-clipper/) | Chromium job-saving extension prototype | Load job-clipper/ unpacked from edge://extensions or chrome://extensions |
-| [Swatchling](style-spy/) | Chromium page-style inspector prototype | Load style-spy/ unpacked from edge://extensions or chrome://extensions |
-| [Cross-Q](skills/cross-q/) | Oral-exam examiner skill | Copy the skill folder into your agent's skills directory |
-| [Chai & Co. Glow-Up](same-page-new-design/) | Before/after café design exercise | Open before.html and after.html |
+| [Pagewright](resume-builder/index.html) | Offline resume maker | Open resume-builder/index.html |
+| [Inkwell](scribbly-notes/index.html) | Notebook-style revision notes | Open scribbly-notes/index.html |
+| [Galla](bill-book/index.html) | Shop billing PWA prototype | Serve this folder on localhost or HTTPS, then open bill-book/index.html |
+| [Jugaad Dash](auto-rally/index.html) | Canvas auto-rickshaw racing game | Serve this folder on localhost or HTTPS, then open auto-rally/index.html |
+| [OfferTrail](job-clipper/README.md) | Chromium job-saving extension prototype | Follow the local installation steps below; review `job-clipper/manifest.json` |
+| [Swatchling](style-spy/README.md) | Chromium page-style inspector prototype | Follow the local installation steps below; review `style-spy/manifest.json` |
+| [Cross-Q](skills/cross-q/index.html) | Oral-exam examiner skill | Read the skill page, then copy the skill folder into your agent's skills directory |
+| [Chai & Co. Glow-Up](same-page-new-design/after.html) | Before/after café design exercise | Open the redesign and use its link to switch to the original page |
 
 ## Run locally
 
@@ -24,7 +24,17 @@ Most projects are plain HTML/CSS/JavaScript and do not need a build step. For PW
 
     python -m http.server 8000
 
-Then open http://localhost:8000/ and choose a project. Chromium extensions must be loaded from the appropriate extensions page with Developer mode enabled; they are source folders, not part of the hosted Pages site. The skill is portable Markdown, not a web app.
+Then open http://localhost:8000/ and choose a project. The hub links point to explicit HTML entry files so they also work when opened from a local file browser.
+
+### Install OfferTrail or Swatchling locally
+
+1. Download this repository as a ZIP or clone it, then extract it.
+2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
+3. Turn on **Developer mode**, choose **Load unpacked**, and select the `job-clipper` folder for OfferTrail or `style-spy` for Swatchling.
+4. Pin the extension, open a normal job listing or website, and click the extension icon. Restricted browser pages may block inspection.
+5. Review the requested permissions in each folder's `manifest.json`. OfferTrail saves jobs in local extension storage; Swatchling reads the active tab after you open its popup and stores named kits locally.
+
+These are unpacked development extensions, not store-published releases. Browser installation and store submission are not implied by the hosted project hub. See [OfferTrail details](job-clipper/README.md) and [Swatchling details](style-spy/README.md). The Cross-Q skill is portable Markdown, not a web app.
 
 ## GitHub Pages
 
@@ -32,7 +42,7 @@ The workflow in .github/workflows/pages.yml deploys the repository root from mai
 
 ## Project status
 
-These are starter prototypes from the supplied archive. Verified checks include the live project hub, Pagewright's 35-entry preview and JSON import, Inkwell's long-note pagination, five Galla calculation cases with history persistence, and a full desktop Jugaad Dash race with best-time persistence. See PROJECT_STATUS.md for results and remaining acceptance checks. Tests used sample data; Galla is not production billing software.
+These are starter prototypes from the supplied archive. The hub now links directly to each app entry point, and the comparison pages link to each other. Scripted checks cover Jugaad Dash game flow, OfferTrail extraction and board actions, Swatchling inspection and exports, and local links. See PROJECT_STATUS.md for exact results and checks that still need a real browser, extension installation, or a fresh agent session. Tests use sample data; Galla is not production billing software.
 
 ## Contributing
 
