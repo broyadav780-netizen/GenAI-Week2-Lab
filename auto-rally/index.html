@@ -1,18 +1,18 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><link rel=manifest href=manifest.json><title>Auto Rally</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><link rel=manifest href=manifest.json><title>Jugaad Dash · Auto-rickshaw game</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#222;touch-action:none}canvas{display:block}#m{position:fixed;right:8px;top:34px;font-size:22px;background:#0006;border:0;border-radius:8px}</style>
-<canvas id=c></canvas><button id=m>🔊</button>
+<canvas id=c role="img" aria-label="Jugaad Dash. Use left and right arrow keys or A and D to steer. Tap the left or right side to steer. Press Space to start or restart."></canvas><button id=m type=button aria-label="Mute game audio" aria-pressed=false>🔊</button>
 <script>
 const c=document.getElementById('c'),g=c.getContext('2d');let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();onresize=rs;
 const L=3000,LAPS=3,curve=z=>Math.sin(z/400)*.8;
-let z=0,x=0,v=0,lap=1,t=0,coins=0,run=false,done=false,items=[],keys={},touch=0,mute=false,boost=0,flash=0,best=+localStorage.ar_best||0,ac;
+let z=0,x=0,v=0,lap=1,t=0,coins=0,run=false,done=false,record=false,items=[],keys={},touch=0,mute=false,boost=0,flash=0,best=+localStorage.ar_best||0,ac;
 function beep(f,d=.08,ty='square'){if(mute)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),n=ac.createGain();o.type=ty;o.frequency.value=f;n.gain.value=.05;o.connect(n);n.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function init(){z=0;x=0;v=0;lap=1;t=0;coins=0;boost=0;done=false;run=true;items=[];let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+function init(){z=0;x=0;v=0;lap=1;t=0;coins=0;boost=0;done=false;record=false;run=true;items=[];let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
 for(let i=2;i<L/20;i++){const q=rnd(),px=rnd()*1.6-.8;if(q<.28)items.push({z:i*20,x:px,k:'o'});else if(q<.68)items.push({z:i*20,x:px,k:'c'});else if(q<.71)items.push({z:i*20,x:px,k:'p'})}}
 function step(dt){const st=(keys.ArrowLeft||keys.a?-1:0)+(keys.ArrowRight||keys.d?1:0)+touch,mx=boost>0?170:120;boost=Math.max(0,boost-dt);flash=Math.max(0,flash-dt);
-v+=((Math.abs(x)>1?mx*.4:mx)-v)*Math.min(1,dt*1.5);x+=st*dt*1.6-curve(z)*(v/120)*dt*.6;x=Math.max(-1.4,Math.min(1.4,x));z+=v*dt;t+=dt;
+v+=((Math.abs(x)>1?mx*.4:mx)-v)*Math.min(1,dt*1.5);x+=st*dt*1.6-curve(z)*(v/120)*dt*.6;const limit=Math.min(1,Math.max(0,(W/2-Math.max(60,W*.12)/2)/(W*.42)));x=Math.max(-limit,Math.min(limit,x));z+=v*dt;t+=dt;
 for(const it of items){const dz=(it.z-z+L)%L;if(dz<6&&it.got!==lap&&Math.abs(it.x-x)<.25){it.got=lap;
 if(it.k=='o'){v*=.3;flash=.3;beep(110,.2,'sawtooth')}else if(it.k=='c'){coins++;beep(1200,.05)}else{boost=3;beep(600,.25)}}}
-if(z>=L){z-=L;lap++;beep(880,.15);if(lap>LAPS){run=false;done=true;if(!best||t<best){best=t;localStorage.ar_best=t}}}}
+if(z>=L){z-=L;lap++;beep(880,.15);if(lap>LAPS){run=false;done=true;const resultTime=Number(t.toFixed(1));if(!best||resultTime<best){best=resultTime;localStorage.ar_best=best;record=true}}}}
 const fmt=s=>(s/60|0)+':'+(s%60).toFixed(1).padStart(4,'0');
 function draw(){const hy=H*.4;g.fillStyle='#f5a04a';g.fillRect(0,0,W,hy);g.fillStyle='#ffe07a';g.beginPath();g.arc(W*.7,hy*.55,hy*.18,0,7);g.fill();
 const rw=p=>W*(.04+.8*p),cxf=(p,zz)=>W/2+(curve(zz)-curve(z))*(1-p)*W*.8;
@@ -27,10 +27,10 @@ const aw=Math.max(60,W*.12),ax=W/2+x*.42*W,ay=H*.84;if(flash>0)g.globalAlpha=.5;
 g.fillStyle='#f4c20d';g.fillRect(ax-aw/2,ay,aw,aw*.7);g.fillStyle='#222';g.fillRect(ax-aw*.4,ay+aw*.1,aw*.8,aw*.25);g.fillStyle='#1b7f3b';g.fillRect(ax-aw/2,ay+aw*.55,aw,aw*.15);g.globalAlpha=1;
 g.fillStyle='#fff';g.font='bold 20px system-ui';g.textAlign='left';g.fillText('🪙 '+coins,10,26);g.textAlign='center';g.fillText('Lap '+Math.min(lap,LAPS)+'/'+LAPS+(boost>0?'  ⚡':''),W/2,26);g.textAlign='right';g.fillText(fmt(t),W-50,26);
 if(!run){g.fillStyle='#000a';g.fillRect(0,H*.3,W,H*.3);g.fillStyle='#fff';g.textAlign='center';
-g.fillText(done?'Finished in '+fmt(t)+(t<=best?'  🏆 New best!':''):'Auto Rally',W/2,H*.4);g.font='16px system-ui';g.fillText((best?'Best '+fmt(best)+' · ':'')+'Tap or press Space to '+(done?'race again':'start')+'. Steer: ←/→ or tap left/right.',W/2,H*.48)}}
+g.fillText(done?'Finished in '+fmt(t)+(record?'  🏆 New best!':''):'Jugaad Dash',W/2,H*.4);g.font='16px system-ui';g.fillText((best?'Best '+fmt(best)+' · ':'')+'Tap or press Space to '+(done?'race again':'start')+'. Steer: ←/→ or tap left/right.',W/2,H*.48)}}
 let last=0;function loop(ts){const dt=Math.min((ts-last)/1000,.05);last=ts;if(run)step(dt);draw();requestAnimationFrame(loop)}
 onkeydown=e=>{keys[e.key]=1;if(e.key==' '&&!run)init()};onkeyup=e=>keys[e.key]=0;
 c.onpointerdown=e=>{if(!run){init();return}touch=e.clientX<W/2?-1:1};c.onpointerup=c.onpointercancel=()=>touch=0;
-document.getElementById('m').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇':'🔊'};
+document.getElementById('m').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇':'🔊';e.target.setAttribute('aria-label',mute?'Unmute game audio':'Mute game audio');e.target.setAttribute('aria-pressed',String(mute))};
 requestAnimationFrame(loop);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>

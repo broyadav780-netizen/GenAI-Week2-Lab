@@ -14,4 +14,5 @@ c.append(b,d,a,' ',e,x);col.append(c)});$('b').append(col)})}
 $('csv').onclick=()=>{const q=v=>{let value=String(v??'');if(/^[\t\r ]*[=+\-@]/.test(value))value="'"+value;return'"'+value.replace(/"/g,'""')+'"'};
 const t='\ufeff'+[[...FL,'status'].join(',')].concat(jobs.map(j=>[...FL,'status'].map(f=>q(j[f])).join(','))).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='jobs.csv';a.click()};
+$('q').addEventListener('input',draw);
 load();
