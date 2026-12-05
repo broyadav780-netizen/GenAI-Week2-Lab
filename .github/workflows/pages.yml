@@ -2,7 +2,7 @@ name: Deploy project hub to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, audit/repair-browser-features]
   workflow_dispatch:
 
 permissions:

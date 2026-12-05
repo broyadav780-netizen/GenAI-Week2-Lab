@@ -18,6 +18,13 @@ Eight small projects from a GenAI internship practice set, organized as a separa
 | [Cross-Q](skills/cross-q/index.html) | Oral-exam examiner skill | Read the skill page, then copy the skill folder into your agent's skills directory |
 | [Chai & Co. Glow-Up](same-page-new-design/after.html) | Before/after café design exercise | Open the redesign and use its link to switch to the original page |
 
+## Test online
+
+- [Play Jugaad Dash](https://broyadav780-netizen.github.io/GenAI-Week2-Lab/auto-rally/)
+- [Compare Chai & Co.](https://broyadav780-netizen.github.io/GenAI-Week2-Lab/same-page-new-design/after.html) · [Open the original](https://broyadav780-netizen.github.io/GenAI-Week2-Lab/same-page-new-design/before.html)
+- [Read Cross-Q](https://broyadav780-netizen.github.io/GenAI-Week2-Lab/skills/cross-q/) · A live oral-exam test still requires an agent session; see [Cross-Q checks](skills/cross-q/TESTING.md).
+- [Install and test OfferTrail](job-clipper/README.md) · [Install and test Swatchling](style-spy/README.md). Browser extensions must be loaded locally in Edge or Chrome; they cannot run as hosted web pages.
+
 ## Run locally
 
 Most projects are plain HTML/CSS/JavaScript and do not need a build step. For PWAs and browser features that require a secure context, serve the repository from localhost:
@@ -38,7 +45,7 @@ These are unpacked development extensions, not store-published releases. Browser
 
 ## GitHub Pages
 
-The workflow in .github/workflows/pages.yml deploys the repository root from main. GitHub Pages hosts the project hub and static web prototypes. PWAs need HTTPS or localhost for install and service-worker support. Browser extensions still require local installation.
+The workflow in .github/workflows/pages.yml deploys the repository root from main or the repair branch. GitHub Pages hosts the project hub and static web prototypes. PWAs need HTTPS or localhost for install and service-worker support. Browser extensions still require local installation.
 
 ## Project status
 
