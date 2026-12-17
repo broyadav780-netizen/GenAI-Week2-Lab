@@ -2,7 +2,7 @@
 
 Eight small projects from a GenAI internship practice set, organized as a separate GitHub repository with a project hub, setup notes, and GitHub Pages deployment.
 
-**Project hub:** https://broyadav780-netizen.github.io/GenAI-Week2-Lab/  
+**Try on a phone or laptop:** [Open the live project hub](https://broyadav780-netizen.github.io/GenAI-Week2-Lab/)
 **Repository:** https://github.com/broyadav780-netizen/GenAI-Week2-Lab
 
 ## Projects
@@ -39,6 +39,8 @@ These are unpacked development extensions, not store-published releases. Browser
 ## GitHub Pages
 
 The workflow in .github/workflows/pages.yml deploys the repository root from main. GitHub Pages hosts the project hub and static web prototypes. PWAs need HTTPS or localhost for install and service-worker support. Browser extensions still require local installation.
+
+Run `node scripts/check-project.mjs` before publishing to validate local links, JavaScript syntax, extension manifests, and service-worker files.
 
 ## Project status
 
