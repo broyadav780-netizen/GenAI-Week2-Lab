@@ -9,7 +9,7 @@ Eight small projects from a GenAI internship practice set, organized as a separa
 
 | Project | Brief | How to open |
 |---|---|---|
-| [Pagewright](resume-builder/index.html) | Offline resume maker | Open resume-builder/index.html |
+| [Pagewright](resume-builder/index.html) | Offline resume maker with opt-in device drafts, JSON import/export, print-safe multi-page layout, and keyboard/touch section ordering | Open resume-builder/index.html |
 | [Inkwell](scribbly-notes/index.html) | Notebook-style revision notes | Open scribbly-notes/index.html |
 | [Galla](bill-book/index.html) | Shop billing PWA prototype | Serve this folder on localhost or HTTPS, then open bill-book/index.html |
 | [Jugaad Dash](auto-rally/index.html) | Canvas auto-rickshaw racing game | Serve this folder on localhost or HTTPS, then open auto-rally/index.html |
